@@ -35,12 +35,12 @@ body[data-mode=cover] #openView,body[data-mode=open] #coverView{display:none}
 .icon{width:20px;height:20px;fill:currentColor}
 
 /* ───────── 접은 화면: 세로형 플레이어 앞판 ───────── */
-#coverView{display:flex;flex-direction:column;gap:12px;background:#0b0b0c;padding:calc(var(--sa-t) + 14px) calc(var(--sa-r) + 14px) calc(var(--sa-b) + 14px) calc(var(--sa-l) + 14px)}
+#coverView{display:flex;flex-direction:column;gap:12px;background:#0b0b0c;--padv:calc(max(var(--sa-t),var(--sa-b)) + 16px);padding:calc(var(--padv) - 2px) calc(var(--sa-r) + 14px) calc(var(--padv) + 8px) calc(var(--sa-l) + 14px)}
 #coverView::after{display:none}
 #coverView::before{display:none}
 .cv-top{display:none!important}
 #coverView .rbody{display:none!important}
-.vctr{position:absolute;left:5%;width:25%;top:5%;height:48px;display:grid;place-items:center;border-radius:10px;background:#050505;
+.vctr{position:absolute;left:5%;width:25%;top:1.5%;height:48px;display:grid;place-items:center;border-radius:10px;background:#050505;
  box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3px #8a7350,inset 0 0 0 4px #000,inset 0 6px 14px #000c}
 .ctr.flip{background:none;box-shadow:none;gap:2px;padding:0}
 .ctr.flip span{position:relative;width:clamp(13px,4.1vw,19px);height:30px;font-size:23px;border-radius:3px;overflow:hidden;
@@ -121,7 +121,7 @@ body.radio-on .vdial::before{opacity:.55}
 #coverView .cv-win{border-radius:0;overflow:visible;cursor:pointer;background:none;box-shadow:none}
 #coverView .cv-win::before{display:none;content:"";position:absolute;left:0;top:0;width:30%;height:78%;pointer-events:none;
  background:linear-gradient(160deg,#ffffff0d,#0000 60%);clip-path:polygon(0 0,100% 0,100% 62%,0 86%);box-shadow:none;border-right:1px solid #ffffff10}
-.lidwin{position:absolute;left:36%;right:6%;top:5%;bottom:10%;border-radius:999px;overflow:hidden;background:#070708;
+.lidwin{position:absolute;left:36%;right:6%;top:1.5%;bottom:8%;border-radius:999px;overflow:hidden;background:#070708;
  box-shadow:0 0 0 7px #0a0a0b,0 0 0 8px #3a3a3e,0 0 0 9px #000,0 8px 20px #000c,inset 0 8px 20px #000}
 #coverView .lidwin .wk-glass{background:linear-gradient(112deg,#ffffff2a 0 9%,#ffffff08 10% 30%,#0000 31% 52%,#ffffff10 53% 57%,#ffffff04 58% 61%,#0000 62%),radial-gradient(120% 60% at 15% 0,#ffffff1a,#0000 55%);mix-blend-mode:screen}
 .lidwin .wk-glass{border-radius:999px;box-shadow:inset 0 0 0 3px rgba(214,178,104,.55),inset 0 0 0 4px rgba(255,226,160,.25),inset 0 0 0 5px #0a0a0b,inset 0 10px 24px #0006}
@@ -131,7 +131,7 @@ body.lit .lid-led{background:radial-gradient(circle at 35% 30%,#ffd2b8,#ff3b1f 4
 .lid-star{position:absolute;left:5%;top:44%;width:15%;opacity:.95;filter:drop-shadow(0 1px 0 #000)}
 .lid-dots{position:absolute;left:4%;bottom:17%;width:17%;aspect-ratio:1;background:radial-gradient(circle,#c8372d 0 42%,#0000 47%) 0 0/9px 9px;
  -webkit-mask:linear-gradient(135deg,#000 25%,#0009 55%,#0000 85%);mask:linear-gradient(135deg,#000 25%,#0009 55%,#0000 85%);opacity:.85}
-.vmeter{position:absolute;left:5%;width:25%;top:calc(5% + 58px);bottom:10%;border-radius:14px;padding:6px;background:linear-gradient(#141516,#0a0b0b);
+.vmeter{position:absolute;left:5%;width:25%;top:calc(1.5% + 58px);bottom:8%;border-radius:14px;padding:6px;background:linear-gradient(#141516,#0a0b0b);
  box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3px #8a7350,inset 0 0 0 4px #000,inset 0 8px 20px #000c,0 1px 0 #ffffff12}
 .vmeter canvas{width:100%;height:100%;display:block;border-radius:9px}
 .lid-grip{position:absolute;left:14%;right:14%;bottom:1%;height:4%;border-radius:8px;background:repeating-linear-gradient(90deg,#000 0 3px,#ffffff12 3px 4px,#0000 4px 8px);box-shadow:inset 0 1px 2px #000}
@@ -318,6 +318,13 @@ body[data-tab=radio] .sticker{display:none}
 .card input[type=text]{width:100%;font:16px/1.2 "Noto Sans KR",sans-serif;padding:12px;border-radius:10px;border:1px solid #333;background:#0d0d0e;color:var(--ink);-webkit-user-select:text;user-select:text}
 .card code{display:block;font-size:12.5px;padding:10px;border-radius:8px;background:#0d0d0e;border:1px solid #2a2a2d;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .card .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.urlrow{display:flex;gap:8px}.urlrow input{flex:1}
+.hint2{font-size:12px!important;color:var(--dim)!important}
+.mylist{display:flex;flex-direction:column;gap:6px;max-height:30vh;overflow-y:auto}
+.mylist div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#0e0e10;box-shadow:0 0 0 1px #000}
+.mylist b{flex:1;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mylist small{color:var(--dim);font-size:11px;white-space:nowrap}
+.mylist button{width:32px;height:32px;border-radius:50%;color:#bbb;background:#26262a}
 .btn{padding:11px 16px;border-radius:10px;font-size:14px;background:#262629;box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #000}
 .btn.pri{background:#1db954;color:#06140b;font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(var(--sa-b) + 24px);transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:12;background:#1c1c1fee;padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:0 0 0 1px #000;pointer-events:none;max-width:90vw;text-align:center}
@@ -423,14 +430,19 @@ body[data-tab=radio] .sticker{display:none}
     </div>
   </div>
 </div>
-<div class="dlg" id="ytDlg" role="dialog" aria-modal="true" aria-labelledby="ytTitle">
+<div class="dlg" id="myDlg" role="dialog" aria-modal="true" aria-labelledby="myTitle">
   <div class="card metal">
-    <h2 id="ytTitle">YOUTUBE MUSIC</h2>
-    <p>YouTube Music은 다른 앱이 재생을 연결할 수 있는 공식 방법을 열어 두지 않았어요. 그래서 이 앱 안에서 YouTube Music 곡을 재생할 수는 없어요.</p>
-    <p>YouTube Music 앱은 그대로 따로 열어 들을 수 있어요.</p>
-    <div class="acts"><button class="btn" data-close>닫기</button><a class="btn pri" href="https://music.youtube.com/" target="_blank" rel="noopener" style="text-decoration:none">YouTube Music 열기</a></div>
+    <h2 id="myTitle">내 음악 추가</h2>
+    <p>폰에 있는 음악 파일(mp3, m4a, wav, flac 등)을 고르거나, 음악 파일 주소를 넣으면 테이프로 만들어 선반에 올려요. 넣은 음악은 이 폰 안에만 저장돼요.</p>
+    <button class="btn pri" id="myPick" type="button">파일 고르기</button>
+    <label for="myUrl">음악 파일 주소</label>
+    <div class="urlrow"><input type="text" id="myUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…/song.mp3"><button class="btn" id="myAdd" type="button">추가</button></div>
+    <p class="hint2">주소는 mp3처럼 음악 파일로 바로 이어지는 링크여야 해요. Dropbox 공유 링크도 돼요. 유튜브·스트리밍 앱 주소는 재생할 수 없어요.</p>
+    <div class="mylist" id="myList"></div>
+    <div class="acts"><button class="btn" data-close>닫기</button></div>
   </div>
 </div>
+<input type="file" id="myFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
 <div class="toast" id="toast"></div>
 </div>
 
@@ -708,12 +720,12 @@ function initSDK(){
   const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';sc.async=true;document.head.appendChild(sc)}
 
 /* ───────── 재생 상태 ───────── */
-let spTapes=[],amTapes=[],arTapes=[],tapes=[],cur=null,tab='archive';
+let spTapes=[],amTapes=[],myTapes=[],arTapes=[],tapes=[],cur=null,tab='archive';
 const P={src:'none',playing:false,pos:0,dur:0,at:performance.now(),name:'',artist:'',remote:false,ti:0,uri:''};
 function applyState(s){P.playing=s.playing;P.pos=s.pos;P.dur=s.dur||P.dur;P.at=performance.now();if(s.name){P.name=s.name;P.artist=s.artist}
   if(s.uri&&cur?.tracks){const k=cur.tracks.findIndex(x=>x.uri===s.uri);if(k>=0)P.ti=k}updateNow();renderJ()}
 const posNow=()=>{const v=P.pos+(P.playing?performance.now()-P.at:0);return P.dur?Math.min(P.dur,v):v};
-function rebuild(){tapes=[...spTapes,...amTapes,...(arTapes.length?arTapes:demoTapes().map(t=>({...t,kind:'archive'})))]}
+function rebuild(){tapes=[...myTapes,...spTapes,...amTapes,...(arTapes.length?arTapes:demoTapes().map(t=>({...t,kind:'archive'})))]}
 const audio=new Audio();audio.preload='none';
 const isAudio=()=>P.src==='archive'||P.src==='radio';
 audio.addEventListener('timeupdate',()=>{if(!isAudio())return;P.pos=audio.currentTime*1000;P.dur=P.src==='radio'||!isFinite(audio.duration)?0:audio.duration*1000;P.at=performance.now()});
@@ -749,6 +761,7 @@ const DEMO_TR=['오프닝','밤의 도시','창가에서','느린 커브','라�
 async function getTracks(t){
   if(t.tracks)return t.tracks;
   if(t.demo){t.tracks=DEMO_TR.map((n,i)=>({title:n,dur:150000+((hash(t.id+i)%120)*1000)}));return t.tracks}
+  if(t.kind==='mine')return t.tracks;
   if(t.kind==='archive'){const j=await fetch('https://archive.org/metadata/'+encodeURIComponent(t.ia)).then(r=>r.json());
     let fs=(j.files||[]).filter(f=>/mp3$/i.test(f.name||'')||/MP3/i.test(f.format||''));
     const vbr=fs.filter(f=>/VBR MP3/i.test(f.format||''));if(vbr.length)fs=vbr;
@@ -767,11 +780,11 @@ async function getTracks(t){
 let jTape=null,jState='';
 async function insertTape(i,trackIdx=0,noList=false){
   const t=tapes[i];if(!t)return;
-  await stopOthers(t.demo?'demo':t.kind==='archive'?'archive':t.am?'apple':'spotify');
+  await stopOthers(t.demo?'demo':t.kind==='archive'||t.kind==='mine'?'archive':t.am?'apple':'spotify');
   const changed=cur!==t;cur=t;lastTape=t;if(view!=='tape')setView('tape');P.ti=trackIdx;P.name=t.title;P.artist=t.artist;P.pos=0;P.dur=0;P.at=performance.now();
   if(changed)renderDecks(true);renderShelf();if(!noList)openJ(t);updateNow();
   if(t.am&&!AM.mk){$('amDlg').classList.add('show');return}
-  if(!t.demo&&t.kind!=='archive'&&!t.am&&!SP.tok){openSettings();return}
+  if(!t.demo&&t.kind!=='archive'&&t.kind!=='mine'&&!t.am&&!SP.tok){openSettings();return}
   try{await getTracks(t)}catch(e){jState='err:'+e.message}
   renderJ();playTrack(trackIdx)}
 async function playTrack(i){
@@ -779,7 +792,7 @@ async function playTrack(i){
   if(tr.length&&(i<0||i>=tr.length)){if(i>=tr.length){P.playing=false;updateNow()}return}
   P.ti=Math.max(0,i);const x=tr[P.ti];
   if(t.demo){P.src='demo';P.dur=x.dur;P.pos=0;P.at=performance.now();P.playing=true;P.name=x.title;P.artist=t.title+' · '+t.artist}
-  else if(t.kind==='archive'){P.src='archive';audio.src=x.url;setVol();P.name=x.title;P.artist=t.title+(t.artist?' · '+t.artist:'');P.pos=0;P.dur=x.dur||0;P.at=performance.now();
+  else if(t.kind==='archive'||t.kind==='mine'){P.src='archive';audio.src=x.url;setVol();P.name=x.title;P.artist=t.title+(t.artist?' · '+t.artist:'');P.pos=0;P.dur=x.dur||0;P.at=performance.now();
     audio.play().catch(()=>{toast('재생 버튼을 한 번 더 눌러 주세요')})}
   else if(t.am){P.src='apple';if(x){P.name=x.title;P.artist=x.artist||t.artist;P.dur=x.dur}await amPlay(t,P.ti)}
   else{P.src='spotify';if(x){P.name=x.title;P.artist=x.artist||t.artist;P.dur=x.dur}const ok=await spotifyPlay(t,tr.length?P.ti:-1);if(ok){P.playing=true;P.pos=0;P.at=performance.now()}}
@@ -983,7 +996,7 @@ function renderShelf(){
   const vis=visible(),sub=t=>srcLabel(t);
   $('grid').innerHTML=vis.map(t=>{const i=tapes.indexOf(t);return`<button class="tile${t===cur?' now':''}" data-i="${i}">${tapeSVG(t,'tile')}<b>${esc(t.title)}</b><span>${esc(t.artist)}${sub(t)}</span></button>`}).join('')||`<p class="ghost">${tab==='archive'?'아카이브를 불러오는 중이거나 연결되지 않았어요':'이 칸에는 테이프가 없어요'}</p>`;
   $('list').innerHTML=tapes.map((t,i)=>`<button class="row${t===cur?' now':''}" data-i="${i}">${tapeSVG(t,'tile')}<div><b>${esc(t.title)}</b><span>${esc(t.artist)}${srcLabel(t)}</span></div></button>`).join('');}
-function srcLabel(t){return t.kind==='archive'?' · 아카이브':t.am?' · Apple Music':t.kind==='album'||t.kind==='playlist'?' · Spotify':''}
+function srcLabel(t){return t.kind==='mine'?' · 내 음악':t.kind==='archive'?' · 아카이브':t.am?' · Apple Music':t.kind==='album'||t.kind==='playlist'?' · Spotify':''}
 document.addEventListener('click',e=>{const b=e.target.closest('.tile,.row');if(b)insertTape(+b.dataset.i)});
 $$('.tabs [data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.body.dataset.tab=tab;$$('.tabs [data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));closeJ();renderShelf();
   if(tab==='radio'){requestAnimationFrame(drawDial)}if(tab==='archive'&&!arTapes.length)loadArchive('')});
@@ -1090,10 +1103,10 @@ function frame(now){
 
 
 /* ───────── 음악 서비스 연결 버튼 ───────── */
-function renderSvc(){const h=[['sp','SPOTIFY',!!SP.tok],['am','APPLE MUSIC',!!AM.mk&&AM.mk.isAuthorized],['yt','YOUTUBE MUSIC',false]]
+function renderSvc(){const h=[['sp','SPOTIFY',!!SP.tok],['am','APPLE MUSIC',!!AM.mk&&AM.mk.isAuthorized],['my','MY MUSIC',myTapes.length>0]]
   .map(([k,n,on])=>`<button class="svc${on?' on':''}" data-svc="${k}"><i></i>${n}</button>`).join('');$$('.svcbar').forEach(b=>b.innerHTML=h)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(!b)return;e.stopPropagation();const k=b.dataset.svc;
-  if(k==='sp')openSettings();else if(k==='am'){updAM();$('amDlg').classList.add('show')}else $('ytDlg').classList.add('show')},true);
+  if(k==='sp')openSettings();else if(k==='am'){updAM();$('amDlg').classList.add('show')}else{renderMy();$('myDlg').classList.add('show')}},true);
 
 /* ───────── Apple Music (MusicKit JS) ───────── */
 const AM={mk:null,tok:store.get('amtok','')};
@@ -1121,7 +1134,37 @@ $('amLogin').onclick=async()=>{const v=$('amTok').value.trim();if(v.split('.').l
   AM.tok=v;store.set('amtok',v);try{const mk=await amInit(v);await mk.authorize();toast('Apple Music에 연결됐어요');$('amDlg').classList.remove('show');loadApple()}catch(e){toast('연결하지 못했어요. 토큰과 계정을 확인해 주세요')}renderSvc()};
 $('amOut').onclick=async()=>{try{await AM.mk.unauthorize()}catch(e){}amTapes=[];rebuild();renderShelf();renderSvc();updAM();$('amDlg').classList.remove('show');toast('연결을 끊었어요')};
 $('amReload').onclick=()=>{$('amDlg').classList.remove('show');loadApple()};
-$$('#amDlg,#ytDlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('show')}));
+$$('#amDlg,#myDlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('show')}));
+
+
+/* ───────── 내 음악 (파일 · 주소) — 이 폰의 IndexedDB에 저장 ───────── */
+const MY={db:null,
+ open(){return new Promise(r=>{try{const q=indexedDB.open('noirtape-my',1);q.onupgradeneeded=()=>q.result.createObjectStore('tapes',{keyPath:'id'});q.onsuccess=()=>{this.db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})},
+ st(m){return this.db.transaction('tapes',m).objectStore('tapes')},
+ put(t){try{this.db&&this.st('readwrite').put(t)}catch(e){}},
+ del(id){try{this.db&&this.st('readwrite').delete(id)}catch(e){}},
+ all(){return new Promise(r=>{if(!this.db)return r([]);try{const q=this.st('readonly').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])}catch(e){r([])}})}};
+const nameOf=n=>{n=String(n).replace(/\.[^.\/]+$/,'').replace(/[_]+/g,' ').trim();const p=n.split(/\s+[-–]\s+/);return p[1]?{title:p.slice(1).join(' - '),artist:p[0]}:{title:n,artist:''}};
+function readDur(url){return new Promise(r=>{const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>r(isFinite(a.duration)?a.duration*1000:0);a.onerror=()=>r(-1);a.src=url;setTimeout(()=>r(0),8000)})}
+function liveTape(rec){const h=hash(rec.id),[c1,c2]=PAL[h%PAL.length];
+  return{...rec,kind:'mine',tpl:TPL[h%5],c1,c2,art:'',tracks:rec.items.map(x=>({title:x.title,artist:x.artist,dur:x.dur,url:x.blob?URL.createObjectURL(x.blob):x.url}))}}
+async function loadMy(){await MY.open();myTapes=(await MY.all()).sort((a,b)=>b.at-a.at).map(liveTape);rebuild();renderShelf();renderSvc()}
+async function addMy(items,title){if(!items.length)return;const first=items[0];
+  const rec={id:'my'+Date.now(),at:Date.now(),title:title||(items.length>1?`MY MIX ${myTapes.length+1}`:first.title),artist:items.length>1?`${items.length}곡 · 내 음악`:(first.artist||'내 음악'),items};
+  MY.put(rec);const t=liveTape(rec);myTapes.unshift(t);rebuild();renderShelf();renderSvc();renderMy();toast('선반에 테이프를 올렸어요');return t}
+$('myPick').onclick=()=>$('myFile').click();
+$('myFile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;toast('테이프를 만드는 중…');
+  const items=[];for(const f of fs){const u=URL.createObjectURL(f),d=await readDur(u);URL.revokeObjectURL(u);items.push({...nameOf(f.name),dur:Math.max(0,d),blob:f})}
+  const t=await addMy(items);$('myDlg').classList.remove('show');if(t)insertTape(tapes.indexOf(t),0)};
+function fixUrl(u){u=u.trim();if(/dropbox\.com/.test(u)){u=u.replace(/([?&])dl=[01]/,'$1raw=1');if(!/raw=1/.test(u))u+=(u.includes('?')?'&':'?')+'raw=1'}return u}
+$('myAdd').onclick=async()=>{let u=$('myUrl').value.trim();if(!/^https?:\/\//i.test(u)){toast('https://로 시작하는 주소를 넣어 주세요');return}
+  if(/youtu\.?be|music\.apple|spotify\.com|melon\.com/i.test(u)){toast('스트리밍 앱 주소는 재생할 수 없어요. 음악 파일 주소를 넣어 주세요');return}
+  u=fixUrl(u);toast('주소를 확인하는 중…');const d=await readDur(u);if(d<0){toast('이 주소에서 음악을 불러오지 못했어요');return}
+  const nm=nameOf(decodeURIComponent(u.split('?')[0].split('/').pop()||'내 음악'));$('myUrl').value='';
+  const t=await addMy([{...nm,dur:d,url:u}]);$('myDlg').classList.remove('show');if(t)insertTape(tapes.indexOf(t),0)};
+function renderMy(){$('myList').innerHTML=myTapes.length?myTapes.map(t=>`<div><b>${esc(t.title)}</b><small>${t.tracks.length}곡</small><button data-mydel="${t.id}" aria-label="삭제">✕</button></div>`).join(''):''}
+$('myList').addEventListener('click',e=>{const b=e.target.closest('[data-mydel]');if(!b)return;const id=b.dataset.mydel,t=myTapes.find(x=>x.id===id);
+  if(cur===t){audio.pause();P.playing=false;P.src='none';cur=null;P.name='';showIdle();updateNow()}MY.del(id);t&&t.tracks.forEach(x=>{if(x.url.startsWith('blob:'))URL.revokeObjectURL(x.url)});myTapes=myTapes.filter(x=>x.id!==id);rebuild();renderShelf();renderSvc();renderMy()});
 
 /* ───────── 설정 대화상자 ───────── */
 function openSettings(){updateSettings();$('settings').classList.add('show')}
@@ -1185,7 +1228,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)
   const saved=store.get('tapes',null);if(SP.tok&&saved&&saved.length)spTapes=saved;arTapes=store.get('ia',[]);rebuild();document.body.dataset.tab='archive';renderCats();placePanels();
   showIdle();
   renderShelf();updateNow();updateSettings();requestAnimationFrame(frame);
-  renderSvc();if(SP.tok)loadSpotify();if(AM.tok&&window.top===window)amInit(AM.tok).then(m=>{if(m.isAuthorized)loadApple();renderSvc()}).catch(()=>{});
+  renderSvc();loadMy();if(SP.tok)loadSpotify();if(AM.tok&&window.top===window)amInit(AM.tok).then(m=>{if(m.isAuthorized)loadApple();renderSvc()}).catch(()=>{});
   if(!arTapes.length)loadArchive('');
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});

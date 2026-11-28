@@ -4,7 +4,7 @@
 
 - 접은 화면: 덮개 커버가 달린 카세트 플레이어 
 - 펼친 화면: 왼쪽 테이프 선반, 오른쪽 테이프가 돌아가는 데크
-- 음악: Internet Archive의 저작권이 풀린 음악(CC·퍼블릭 도메인), Spotify·Apple Music 연결
+- 음악: Internet Archive의 저작권이 풀린 음악(CC·퍼블릭 도메인), Spotify·Apple Music 연결, 내 음악 파일·주소 추가
 
 ## 실행
 빌드 과정이 없는 정적 웹앱입니다. `index.html`을 https 주소로 올리면 바로 동작합니다.
