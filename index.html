@@ -232,6 +232,10 @@ body.lit .lid-led{background:radial-gradient(circle at 35% 30%,#ffd2b8,#ff3b1f 4
 .r-sub{right:4%;bottom:5%;font:600 10px/1 "Barlow Condensed",sans-serif;letter-spacing:.3em;color:#ffd9d6}
 
 
+/* 창 안쪽의 아주 옅은 입체 음영: 위쪽은 그늘, 아래쪽 가장자리는 살짝 밝게, 테두리는 은은하게 어둡게 */
+.lidwin::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 7px 12px -6px #0008,inset 0 -5px 10px -6px #ffffff26,inset 6px 0 10px -8px #0006,inset -6px 0 10px -8px #0006;
+ background:radial-gradient(130% 100% at 50% 45%,#0000 62%,#0000002e 100%)}
 /* 색 변형 */
 #coverView[data-skin=mint]{background:radial-gradient(130% 80% at 20% 0,#b9f2df,#7fd6bc 55%,#55b89c)}
 #coverView[data-skin=mint] .lidwin{box-shadow:0 0 0 10px #1c1c1c,0 0 0 11px #3a3a3a,0 4px 0 11px #2f8a70,0 14px 24px 6px #1a604a40}
