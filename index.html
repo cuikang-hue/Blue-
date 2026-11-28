@@ -151,8 +151,9 @@ body.lit .lid-led{background:radial-gradient(circle at 35% 30%,#ffd2b8,#ff3b1f 4
 .lid-grip{display:none!important}
 #coverView .vctr{height:58px;padding:4px;place-items:stretch;container-type:inline-size}
 #coverView .ctr.flip{display:flex;width:100%;height:100%;gap:2px}
-#coverView .ctr.flip span{flex:1;width:auto;height:100%;font-size:min(40px,calc(38cqw - 6px));border-radius:4px;display:grid;place-items:center}
+#coverView .ctr.flip span{flex:1;width:auto;height:100%;font-size:min(44px,calc(41cqw - 6px));border-radius:4px;display:grid;place-items:center}
 #coverView .ctr.flip i{flex:none;width:3px}
+#coverView .ctr.flip em{display:block;font-style:normal;transform:scaleY(1.32);transform-origin:50% 52%}
 #coverView .vmeter{top:calc(1.5% + 68px);bottom:3%}
 #coverView .lidwin{bottom:3%}
 /* 커버: 얇은 테두리 대신, 오른쪽·아래 가장자리에 빛이 맺히는 부드러운 반사 음영 (빛은 왼쪽 위에서) */
@@ -356,7 +357,7 @@ body[data-tab=radio] .sticker{display:none}
     <div class="fnsw" role="group" aria-label="기능 선택"><button data-fn="tape" aria-pressed="true">TAPE</button><button data-fn="radio" aria-pressed="false">RADIO</button></div>
   </div>
   <div class="cv-stage">
-    <div class="cv-win" id="wkWin" aria-label="카세트 창, 누르면 재생 또는 일시정지"><div class="lid-grip"></div><div class="vctr"><div class="ctr flip" id="cCtr"><span>0</span><span>0</span><i></i><span>0</span><span>0</span></div></div><div class="vmeter"><canvas id="lvl2" aria-label="음량 레벨미터"></canvas></div>
+    <div class="cv-win" id="wkWin" aria-label="카세트 창, 누르면 재생 또는 일시정지"><div class="lid-grip"></div><div class="vctr"><div class="ctr flip" id="cCtr"><span><em>0</em></span><span><em>0</em></span><i></i><span><em>0</em></span><span><em>0</em></span></div></div><div class="vmeter"><canvas id="lvl2" aria-label="음량 레벨미터"></canvas></div>
       <div class="lidwin"><div class="tapebox" id="coverBox"><div class="cvwrap layers" id="coverTape"></div></div><div class="wk-glass"></div></div>
     </div>
     <div class="rbody" id="rbody">
@@ -1107,7 +1108,7 @@ function drawMeter(){
   const gl=x.createLinearGradient(0,0,W,H);gl.addColorStop(0,'rgba(255,255,255,.07)');gl.addColorStop(.35,'rgba(255,255,255,0)');x.fillStyle=gl;x.fillRect(0,0,W,H)}
 
 /* 테이프 팩 + 허브 애니메이션 */
-const RMIN=21,RMAX=52,ctrEls=[...document.querySelectorAll('#cCtr span')];let ang=0,last=performance.now(),lastP=-1;
+const RMIN=21,RMAX=52,ctrEls=[...document.querySelectorAll('#cCtr span em')];let ang=0,last=performance.now(),lastP=-1;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
@@ -1119,7 +1120,7 @@ function frame(now){
       animEls.forEach(o=>{o.pk1.forEach(c=>c.setAttribute('r',r1));o.pk2.forEach(c=>c.setAttribute('r',r2))})}
     const pc=(p*100).toFixed(2)+'%';$('oBar').style.width=pc;
     const ps=fmt(pos),dd=live?'LIVE':fmt(P.dur);if($('oPos').textContent!==ps){$('oPos').textContent=ps;$('oDur').textContent=dd;
-      const sec=Math.floor(pos/1000),dg=(String(Math.floor(sec/60)%100).padStart(2,'0')+String(sec%60).padStart(2,'0')).split('');ctrEls.forEach((e,k)=>{if(e.textContent!==dg[k]){e.textContent=dg[k];e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}})}
+      const sec=Math.floor(pos/1000),dg=(String(Math.floor(sec/60)%100).padStart(2,'0')+String(sec%60).padStart(2,'0')).split('');ctrEls.forEach((e,k)=>{if(e.textContent!==dg[k]){e.textContent=dg[k];const c=e.parentNode;c.classList.remove('go');void c.offsetWidth;c.classList.add('go')}})}
     if(P.playing&&!reduce){ang=(ang+110*dt)%360;const tr=`rotate(${ang.toFixed(1)})`;animEls.forEach(o=>o.hb.forEach(h=>h.setAttribute('transform',tr)))}}
   lerpPal(Math.min(1,dt*3));
   if(document.body.dataset.mode==='cover'){updLevels(dt);if(view==='radio')drawMeter();else{if(!LV2.cv)lvSize2();drawVMeter()}}
