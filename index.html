@@ -148,6 +148,13 @@ body.lit .lid-led{background:radial-gradient(circle at 35% 30%,#ffd2b8,#ff3b1f 4
 .lidwin::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
  box-shadow:inset 0 7px 12px -6px #0008,inset 0 -5px 10px -6px #ffffff26,inset 6px 0 10px -8px #0006,inset -6px 0 10px -8px #0006;
  background:radial-gradient(130% 100% at 50% 45%,#0000 62%,#0000002e 100%)}
+.lid-grip{display:none!important}
+#coverView .vctr{height:58px;padding:4px;place-items:stretch;container-type:inline-size}
+#coverView .ctr.flip{display:flex;width:100%;height:100%;gap:2px}
+#coverView .ctr.flip span{flex:1;width:auto;height:100%;font-size:min(40px,calc(38cqw - 6px));border-radius:4px;display:grid;place-items:center}
+#coverView .ctr.flip i{flex:none;width:3px}
+#coverView .vmeter{top:calc(1.5% + 68px);bottom:3%}
+#coverView .lidwin{bottom:3%}
 /* 커버: 얇은 테두리 대신, 오른쪽·아래 가장자리에 빛이 맺히는 부드러운 반사 음영 (빛은 왼쪽 위에서) */
 #coverView .vctr,#coverView .vmeter{box-shadow:inset 0 6px 14px #000c,inset 0 0 0 1px #000,
  -1px -1px 0 #000,1.5px 2px 0 -.5px #ffffff40,3px 5px 12px -3px #ffffff1e,6px 10px 18px -6px #0009}
